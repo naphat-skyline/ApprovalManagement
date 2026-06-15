@@ -1,0 +1,20 @@
+{
+  "SearchTitle": "ค้นหา APPNO.",
+  "SearchDescription": "กรุณากรอกหมายเลข APPNO. เพื่อค้นหาข้อมูล",
+  "SearchButton": "ค้นหา",
+  "AppNoPlaceholder": "กรอกหมายเลข APPNO.",
+  "No": "ลำดับ",
+
+  "CustomerInfo": "ข้อมูลลูกค้า",
+
+  "AppNo": "APPNO.",
+  "CustomerName": "ชื่อลูกค้า",
+  "CurrentStatus": "สถานะปัจจุบัน",
+  "LastTransactionDate": "วันที่ทำรายการล่าสุด",
+
+  "ConfirmWithdraw": "ยืนยันการถอนขั้นตอน",
+  "Cancel": "ยกเลิก",
+  "Confirm": "ยืนยัน",
+
+  "Back": "กลับไปค้นหา APPNO."
+}

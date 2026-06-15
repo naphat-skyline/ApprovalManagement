@@ -1,0 +1,46 @@
+﻿@inherits LayoutComponentBase
+
+@inject ApprovalManagement.Services.LanguageService Lang
+
+<div class="app-layout">
+
+    <div class="top-bar">
+
+        <button class="lang-btn @(Lang.CurrentLanguage == "th" ? "active" : "")"
+                @onclick='() => ChangeLanguage("th")'>
+            TH
+        </button>
+
+        <button class="lang-btn @(Lang.CurrentLanguage == "en" ? "active" : "")"
+                @onclick='() => ChangeLanguage("en")'>
+            EN
+        </button>
+
+    </div>
+
+    @Body
+
+</div>
+
+@code {
+
+    protected override void OnInitialized()
+    {
+        Lang.OnLanguageChanged += RefreshUI;
+    }
+
+    private void RefreshUI()
+    {
+        InvokeAsync(StateHasChanged);
+    }
+
+    private void ChangeLanguage(string language)
+    {
+        Lang.SetLanguage(language);
+    }
+
+    public void Dispose()
+    {
+        Lang.OnLanguageChanged -= RefreshUI;
+    }
+}

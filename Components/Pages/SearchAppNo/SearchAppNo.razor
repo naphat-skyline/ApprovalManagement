@@ -1,0 +1,91 @@
+@page "/"
+@implements IDisposable
+
+@inject NavigationManager Navigation
+@inject ApprovalManagement.Services.LanguageService Lang
+
+<div class="search-page-container">
+
+    <div class="search-card">
+
+        <div class="icon-wrapper">
+
+            <div class="logo-wrapper">
+
+                <img src="images/logo.png"
+                     alt="Logo"
+                     class="company-logo" />
+
+            </div>
+
+        </div>
+
+        <h1>@Lang.T("SearchTitle")</h1>
+
+        <p>@Lang.T("SearchDescription")</p>
+
+        <div class="search-area">
+
+            <div class="input-wrapper">
+
+                <svg class="search-small-icon"
+                     width="18"
+                     height="18"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="2">
+
+                    <circle cx="11" cy="11" r="8"></circle>
+
+                    <line x1="21"
+                          y1="21"
+                          x2="16.65"
+                          y2="16.65"></line>
+
+                </svg>
+
+                <input @bind="AppNo"
+                       placeholder="@Lang.T("AppNoPlaceholder")" />
+
+            </div>
+
+            <button class="search-btn"
+                    @onclick="Search">
+                @Lang.T("SearchButton")
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+@code {
+
+    private string AppNo = "";
+
+    protected override void OnInitialized()
+    {
+        Lang.OnLanguageChanged += RefreshPage;
+    }
+
+    private void RefreshPage()
+    {
+        InvokeAsync(StateHasChanged);
+    }
+
+    public void Dispose()
+    {
+        Lang.OnLanguageChanged -= RefreshPage;
+    }
+
+    private void Search()
+    {
+        if (string.IsNullOrWhiteSpace(AppNo))
+            return;
+
+        Navigation.NavigateTo($"/customer/{AppNo}");
+    }
+
+}

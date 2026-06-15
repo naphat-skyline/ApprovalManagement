@@ -1,0 +1,204 @@
+@page "/customer/{AppNo}"
+
+
+<div class="result-container">
+
+    <button class="back-button"
+            @onclick="GoBack">
+        ← @Lang.T("Back")
+    </button>
+
+    <div class="result-card">
+
+        <div class="summary-section">
+
+            <div>
+                <div class="label">@Lang.T("AppNo")</div>
+                <div class="appno">@Customer.AppNo</div>
+            </div>
+
+            <div>
+                <div class="label">@Lang.T("CustomerName")</div>
+                <div class="value">@Customer.CustomerName</div>
+            </div>
+
+            <div>
+                <div class="label">@Lang.T("CurrentStatus")</div>
+
+                <span class="status-badge">
+                    @Customer.CurrentStatus
+                </span>
+            </div>
+
+            <div>
+                <div class="label">@Lang.T("LastTransactionDate")</div>
+                <div class="value">@Customer.LastTransactionDate</div>
+            </div>
+
+        </div>
+
+        <div class="section-title">
+            @Lang.T("CustomerInfo")
+        </div>
+
+        <table class="customer-table">
+
+            <thead>
+                <tr>
+                    <th>@Lang.T("No")</th>
+                    <th>@Lang.T("AppNo")</th>
+                    <th>@Lang.T("CustomerName")</th>
+                    <th>APP Source</th>
+                    <th>@Lang.T("LastTransactionDate")</th>
+                    <th>@Lang.T("CurrentStatus")</th>
+                    <th>Last User</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                @foreach (var item in Histories)
+                {
+                    <tr class="@(item.No == 1 ? "active-row" : "")"
+                        @onclick="() => OpenWithdrawModal(item)"
+                        style="cursor:pointer;">
+
+                        <td>@item.No</td>
+                        <td>@item.AppNo</td>
+                        <td>@item.CustomerName</td>
+                        <td>@item.AppSource</td>
+                        <td>@item.TransactionDate</td>
+
+                        <td class="status-text">
+                            @item.Status
+                        </td>
+
+                        <td>@item.LastUser</td>
+
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+        <div class="table-footer">
+
+        <div>
+            @Lang.T("Show")
+
+            <select>
+                <option>5</option>
+            </select>
+
+            @Lang.T("Items")
+        </div>
+
+        <div>
+            @Lang.T("PaginationInfo")
+        </div>
+
+            <div class="pagination">
+
+                <button>‹</button>
+
+                <button class="active">1</button>
+
+                <button>2</button>
+                <button>3</button>
+                <button>4</button>
+                <button>5</button>
+
+                <button>›</button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+@if (ShowWithdrawModal)
+{
+    <div class="modal-overlay">
+
+        <div class="withdraw-modal">
+
+            <button class="close-btn"
+                    @onclick="CloseWithdrawModal">
+                ✕
+            </button>
+
+            <div class="modal-icon">
+                !
+            </div>
+
+            <h2>@Lang.T("ConfirmWithdraw")</h2>
+
+            <p class="modal-desc">
+                @Lang.T("WithdrawBackTo")
+            </p>
+
+            <div class="step-badge">
+                @SelectedHistory?.Status
+            </div>
+
+            <div class="warning-box">
+                ⚠️ @Lang.T("WithdrawWarning")
+            </div>
+
+            <div class="modal-actions">
+
+                <button class="cancel-btn"
+                        @onclick="CloseWithdrawModal">
+                    @Lang.T("Cancel")
+                </button>
+
+                <button class="confirm-btn"
+                        @onclick="ConfirmWithdraw">
+                    @Lang.T("Confirm")
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+}
+
+@if (ShowSuccessModal)
+{
+    <div class="modal-overlay">
+
+        <div class="success-modal">
+
+            <div class="success-icon">
+                ✓
+            </div>
+
+            <h2>@Lang.T("WithdrawSuccessTitle")</h2>
+
+            <p class="success-desc">
+                @Lang.T("WithdrawSuccessDesc")
+            </p>
+
+            <div class="success-step">
+
+                @Lang.T("CurrentStatus")
+
+                <span>
+                    @Customer.CurrentStatus
+                </span>
+
+            </div>
+
+            <button class="success-btn"
+                    @onclick="CloseSuccessModal">
+                @Lang.T("Ok")
+            </button>
+
+        </div>
+
+    </div>
+}

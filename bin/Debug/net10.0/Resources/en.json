@@ -1,0 +1,20 @@
+{
+  "SearchTitle": "Search APPNO.",
+  "SearchDescription": "Please enter APPNO. to search information",
+  "SearchButton": "Search",
+  "AppNoPlaceholder": "Enter APPNO.",
+  "No": "No.",
+
+  "CustomerInfo": "Customer Information",
+
+  "AppNo": "APPNO.",
+  "CustomerName": "Customer Name",
+  "CurrentStatus": "Current Status",
+  "LastTransactionDate": "Last Transaction Date",
+
+  "ConfirmWithdraw": "Confirm Withdraw Step",
+  "Cancel": "Cancel",
+  "Confirm": "Confirm",
+
+  "Back": "Back to Search APPNO."
+}

@@ -1,0 +1,47 @@
+.app-layout {
+    min-height: 100vh;
+    background: #ffffff;
+}
+
+.top-bar {
+    display: flex;
+    justify-content: flex-end;
+
+    padding: 16px 48px;
+
+    background: #ffffff;
+}
+
+
+.lang-btn {
+    width: 48px;
+    height: 36px;
+
+    margin-left: 8px;
+
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+
+    background: #ffffff;
+
+    cursor: pointer;
+
+    font-weight: 600;
+
+    transition: all .2s ease;
+}
+
+.lang-btn:hover {
+    background: #f3f4f6;
+}
+
+/* ภาษาที่ถูกเลือก */
+.lang-btn.active {
+    background: #E61E24;
+    border-color: #E61E24;
+    color: white;
+}
+
+.lang-btn.active:hover {
+    background: #CF151C;
+}
